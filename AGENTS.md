@@ -77,7 +77,7 @@ npm run review:strongai-platforms -- --dry-run   # plan only; does not launch cl
 
 ## Coding Standards
 
-- TypeScript strict mode, ES2022, Node 20+, CommonJS.
+- TypeScript strict mode, ES2022, Node 24, CommonJS.
 - Use GuardDog error classes from `src/utils/errors.ts` — never raw `Error`.
 - Interface prefix `I`, enum prefix `E`, enum members prefix `k`.
 - JSDoc on public modules/functions; copyright header on source files.

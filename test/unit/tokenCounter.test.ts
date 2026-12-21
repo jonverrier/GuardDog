@@ -27,4 +27,9 @@ describe('tokenCounter', () => {
    it('resolves encoding model from gpt-5 style names', () => {
       expect(resolveEncodingModel('gpt-5.2')).toBe('gpt-4o');
    });
+
+   it('resolves encoding model from gpt-6 style names', () => {
+      expect(resolveEncodingModel('gpt-6.1-sol')).toBe('gpt-4o');
+      expect(resolveEncodingModel('gpt-6-luna')).toBe('gpt-4o');
+   });
 });

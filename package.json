@@ -1,11 +1,11 @@
 {
   "name": "@jonverrier/guard-dog",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "CLI tool that reviews a codebase for evolutionary architecture risks",
   "license": "MIT",
   "private": false,
   "engines": {
-    "node": ">=20"
+    "node": "24.x"
   },
   "repository": {
     "type": "git",
@@ -34,12 +34,12 @@
   },
   "dependencies": {
     "@cursor/sdk": "^1.0.23",
-    "@jonverrier/prompt-repository": "^0.3.23",
+    "@jonverrier/prompt-repository": "^0.4.2",
     "minimatch": "^10.0.1",
     "tiktoken": "^1.0.21"
   },
   "devDependencies": {
-    "@jonverrier/auto-doc": "^1.0.1",
+    "@jonverrier/auto-doc": "^1.1.0",
     "@types/jest": "^29.5.14",
     "@types/node": "^24.0.10",
     "@types/sinon": "^17.0.3",
