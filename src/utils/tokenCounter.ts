@@ -7,7 +7,7 @@
 // ===Start StrongAI Generated Comment (20260524)===
 // This module provides token counting utilities built on the tiktoken library. It is intended for estimating prompt and context sizes so callers can pack content within a token budget. It defines ITokenEncoder as a small abstraction over tiktoken encoders, which makes it easy to inject a fake encoder in tests while keeping the same encode and free surface.
 // 
-// resolveEncodingModel picks an encoding model name to use. If no model is provided, it prefers the OPENAI_MODEL environment variable and otherwise falls back to a default. It normalizes common OpenAI model families (gpt-4, gpt-5, o1, o3) to the nearest supported encoding model.
+// resolveEncodingModel picks an encoding model name to use. If no model is provided, it prefers the OPENAI_MODEL environment variable and otherwise falls back to a default. It normalizes common OpenAI model families (gpt-4, gpt-5, gpt-6, o1, o3) to the nearest supported encoding model.
 // 
 // createTokenEncoder constructs an encoder using tiktoken’s encoding_for_model, and falls back to get_encoding('cl100k_base') when the requested model is not supported.
 // 
@@ -37,7 +37,13 @@ export function resolveEncodingModel(model?: string): string {
       return process.env.OPENAI_MODEL ?? DEFAULT_ENCODING_MODEL;
    }
    const normalized = model.toLowerCase();
-   if (normalized.includes('gpt-4') || normalized.includes('gpt-5') || normalized.includes('o1') || normalized.includes('o3')) {
+   if (
+      normalized.includes('gpt-4') ||
+      normalized.includes('gpt-5') ||
+      normalized.includes('gpt-6') ||
+      normalized.includes('o1') ||
+      normalized.includes('o3')
+   ) {
       return 'gpt-4o';
    }
    return DEFAULT_ENCODING_MODEL;

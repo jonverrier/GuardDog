@@ -115,7 +115,7 @@ Review reports include a **Context coverage** section that states whether rankin
 
 After context is assembled, GuardDog prompts an LLM to review the codebase as an architect. The **ArchitectureReview** prompt is distilled from the key principles of *Building Evolutionary Architectures* (adaptability, coupling, optionality, fitness functions, operability, blast radius). It receives design intent, the enriched repo map (including the context manifest), and the selected file contents, then returns **structured findings** — severity, evidence, risk, blast radius, and incremental remediation suggestions.
 
-Both review prompts live in `src/Prompts.json` and load via [PromptRepository](https://github.com/jonverrier/PromptRepository):
+Both review prompts live in `src/Prompts.json` and load via [PromptRepository](https://github.com/jonverrier/PromptRepository) 0.4.2. OpenAI calls use PromptRepository defaults: `EModel.kLarge` maps to `gpt-6.1-sol`.
 
 | Prompt | Purpose | Validated by |
 |--------|---------|--------------|
@@ -250,7 +250,7 @@ guarddog review . --design DESIGN.md --out review.md --json review.json
 ---
 
 ## Install
-**Prerequisites:** Node.js 20+, `OPENAI_API_KEY` for LLM reviews.
+**Prerequisites:** Node.js 24, `OPENAI_API_KEY` for LLM reviews.
 
 For GitHub Packages, configure `.npmrc`:
 
@@ -509,7 +509,7 @@ When `truncation.budgetExhausted` is true, the review output notes a **sampled r
 | Variable | Purpose |
 |----------|---------|
 | `OPENAI_API_KEY` | Required for LLM review (local `guarddog review` and cloud StrongAI platform reviews) |
-| `OPENAI_MODEL` | Optional model override for GuardDog's LLM provider |
+| `OPENAI_MODEL` | Optional model name used for tiktoken encoding selection. LLM calls use PromptRepository defaults (`gpt-6.1-sol` for OpenAI `kLarge`) |
 | `CURSOR_API_KEY` | Required for `review-strongai-platforms` cloud agents ([Dashboard → Integrations](https://cursor.com/dashboard/integrations)) |
 | `STRONGAI_PATH` | Optional local StrongAI monorepo root for writing `issues/*.md` |
 | `GITHUB_TOKEN` | Required for confirmed GitHub issue creation / StrongAI issue sync (`gh`) |

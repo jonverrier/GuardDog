@@ -72,7 +72,7 @@ GuardDog follows a thin CLI over a deterministic core pipeline. Dependencies flo
 
 ### External integration boundaries
 
-- **PromptRepository** — all LLM access goes through `IChatDriver` + `IPromptRepository`. No raw OpenAI SDK calls in GuardDog.
+- **PromptRepository** — all LLM access goes through `IChatDriver` + `IPromptRepository` (`@jonverrier/prompt-repository` 0.4.2). OpenAI `EModel.kLarge` is `gpt-6.1-sol`. No raw OpenAI SDK calls in GuardDog.
 - **AutoDoc** — integration is **file-based only**. GuardDog detects C4 markdown by basename/suffix; no subprocess or npm import of AutoDoc.
 - **Target repositories** — read-only scan except for configured outputs (`.guarddog/`, review files, optional GitHub issues).
 
@@ -155,7 +155,7 @@ Breaking field renames or enum changes require a **schema version bump** and mig
 
 - **Package:** `@jonverrier/guard-dog` on GitHub Packages.
 - **Binary:** `guarddog` → `dist/cli/index.js`.
-- **Runtime:** Node 20+, CommonJS, TypeScript compiled to `dist/`.
+- **Runtime:** Node 24, CommonJS, TypeScript compiled to `dist/`.
 - **Config:** `.guarddog/guarddog.config.json` in the **target** repo (created by `guarddog init`).
 - **Secrets:** `OPENAI_API_KEY` required at review time; GitHub token only when creating issues.
 - **Publish artefact:** `dist/**/*` + `README.md` only (`package.json` `files` field).
@@ -258,7 +258,7 @@ Target repos under review have their own `DESIGN.md`; do not confuse this file w
 Document these when changing related code:
 
 - **Eval suite not yet present.** Prompt quality relies on manual review until evals land.
-- **Single LLM provider path.** Model selection is via PromptRepository defaults; `--model` config exists but provider abstraction is minimal.
+- **Single LLM provider path.** Model selection is via PromptRepository 0.4.2 defaults (`EModel.kLarge` on OpenAI is `gpt-6.1-sol`); `--model` config exists but provider abstraction is minimal.
 
 ---
 
